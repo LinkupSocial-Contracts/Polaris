@@ -1,0 +1,183 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Polaris Social</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+    <main class="card">
+
+        <div class="brand">
+            <div class="brand_icon">P</div>
+            <span>Polaris Social</span>
+        </div>
+
+        <!-- LOGIN -->
+        <section class="auth_page active" id="loginPage">
+
+            <div class="page_header">
+                <h1>Welcome back</h1>
+                <p>Sign in to continue to your account.</p>
+            </div>
+
+            <form id="loginForm">
+
+                <div class="form_group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail"
+                           placeholder="Enter your email"
+                           autocomplete="email" required>
+                </div>
+
+                <div class="form_group">
+                    <label for="loginPassword">Password</label>
+
+                    <div class="password_wrapper">
+                        <input type="password" id="loginPassword"
+                               placeholder="Enter your password"
+                               autocomplete="current-password" required>
+
+                        <button type="button" class="password_toggle"
+                                onclick="togglePassword('loginPassword', this)">
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form_options">
+                    <label class="remember">
+                        <input type="checkbox" id="rememberMe">
+                        Remember me
+                    </label>
+
+                    <a href="#" onclick="forgotPassword(event)">
+                        Forgot password?
+                    </a>
+                </div>
+
+                <button type="submit" class="primary_button" id="loginButton">
+                    Sign In
+                </button>
+
+            </form>
+
+            <div class="auth_footer">
+                <span>Don't have an account?</span>
+
+                <button type="button" class="text_button"
+                        onclick="switchPage('registerPage')">
+                    Create Account
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- REGISTER -->
+        <section class="auth_page" id="registerPage">
+
+            <div class="page_header">
+                <h1>Create Account</h1>
+                <p>Join Polaris Social and connect with others.</p>
+            </div>
+
+            <form id="registerForm">
+
+                <div class="form_group">
+                    <label for="registerUsername">Username</label>
+
+                    <input type="text" id="registerUsername"
+                           placeholder="Choose a username"
+                           autocomplete="username"
+                           minlength="3" maxlength="24" required>
+                </div>
+
+                <div class="form_group">
+                    <label for="registerEmail">Email Address</label>
+
+                    <input type="email" id="registerEmail"
+                           placeholder="Enter your email"
+                           autocomplete="email" required>
+                </div>
+
+                <div class="form_group">
+                    <label for="registerPassword">Password</label>
+
+                    <div class="password_wrapper">
+                        <input type="password" id="registerPassword"
+                               placeholder="Create a password"
+                               autocomplete="new-password"
+                               minlength="6" required>
+
+                        <button type="button" class="password_toggle"
+                                onclick="togglePassword('registerPassword', this)">
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form_group">
+                    <label for="confirmPassword">Confirm Password</label>
+
+                    <div class="password_wrapper">
+                        <input type="password" id="confirmPassword"
+                               placeholder="Confirm your password"
+                               autocomplete="new-password" required>
+
+                        <button type="button" class="password_toggle"
+                                onclick="togglePassword('confirmPassword', this)">
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <label class="terms">
+                    <input type="checkbox" id="acceptTerms" required>
+
+                    <span>
+                        I agree to the
+                        <a href="#">Terms of Service</a>
+                        and
+                        <a href="#">Privacy Policy</a>.
+                    </span>
+                </label>
+
+                <button type="submit" class="primary_button" id="registerButton">
+                    Create Account
+                </button>
+
+            </form>
+
+            <div class="auth_footer">
+                <span>Already have an account?</span>
+
+                <button type="button" class="text_button"
+                        onclick="switchPage('loginPage')">
+                    Sign In
+                </button>
+            </div>
+
+        </section>
+
+        <!-- AUTHENTICATION MESSAGES -->
+        <div class="message" id="authMessage"></div>
+
+        <div class="bottom_text">
+            Polaris Social &copy; 2026
+        </div>
+
+    </main>
+
+    <script src="auth.js"></script>
+
+</body>
+</html>

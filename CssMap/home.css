@@ -1,0 +1,239 @@
+
+#feed {
+    height: 100%;
+    overflow-y: auto;
+    padding: 30px 20px;
+    background: #15171c;
+    color: #f2f3f5;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+#feed .feed-container {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+#feed .feed-header {
+    margin-bottom: 25px;
+}
+
+#feed .feed-header h1 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+#feed .feed-header p {
+    margin: 7px 0 0;
+    color: #9299a7;
+    font-size: 13px;
+}
+
+#feed .feed-composer {
+    display: flex;
+    gap: 13px;
+    padding: 18px;
+    margin-bottom: 22px;
+    border: 1px solid #30343d;
+    border-radius: 13px;
+    background: #202329;
+}
+
+#feed .composer-avatar {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #5865f2;
+    color: white;
+    font-weight: 700;
+}
+
+#feed .composer-content {
+    flex: 1;
+    min-width: 0;
+}
+
+#feed #messageInput {
+    width: 100%;
+    min-height: 75px;
+    resize: vertical;
+    padding: 12px;
+    border: 1px solid #3a3f49;
+    border-radius: 9px;
+    outline: none;
+    background: #2b2f37;
+    color: #f2f3f5;
+    font: inherit;
+    font-size: 13px;
+}
+
+#feed #messageInput:focus {
+    border-color: #5865f2;
+}
+
+#feed .composer-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+#feed .composer-hint {
+    color: #9299a7;
+    font-size: 11px;
+}
+
+#feed .message_button {
+    padding: 10px 19px;
+    border: none;
+    border-radius: 8px;
+    background: #5865f2;
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+#feed .message_button:hover {
+    background: #6975ff;
+}
+
+#feed .feed-login-message {
+    margin: 0;
+    color: #9299a7;
+    font-size: 13px;
+}
+
+#feed .feed-label {
+    margin: 0 0 13px 3px;
+    color: #9299a7;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .7px;
+}
+
+#feed #content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 100px;
+}
+
+#feed .post {
+    display: flex;
+    gap: 13px;
+    padding: 18px;
+    border: 1px solid #30343d;
+    border-radius: 13px;
+    background: #202329;
+    animation: feedPostEnter .25s ease both;
+}
+
+#feed .post_avatar {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 50%;
+    background: #343942;
+}
+
+#feed .post_avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#feed .post_body {
+    flex: 1;
+    min-width: 0;
+}
+
+#feed .post_header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 10px;
+}
+
+#feed .post_user {
+    color: #f2f3f5;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+#feed .post_date {
+    color: #9299a7;
+    font-size: 10px;
+}
+
+#feed .post_content {
+    color: #e3e5e8;
+    font-size: 13px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+#feed .delete_post {
+    margin-left: auto;
+    padding: 5px 9px;
+    border: 1px solid #743b46;
+    border-radius: 6px;
+    background: transparent;
+    color: #ed6678;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+#feed .delete_post:hover {
+    background: #49272e;
+}
+
+#feed .feed-empty {
+    padding: 45px 20px;
+    border: 1px dashed #3a3f49;
+    border-radius: 12px;
+    color: #9299a7;
+    font-size: 13px;
+    text-align: center;
+}
+
+@keyframes feedPostEnter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    #feed {
+        padding: 20px 12px;
+    }
+
+    #feed .feed-composer,
+    #feed .post {
+        padding: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #feed .post {
+        animation: none;
+    }
+}

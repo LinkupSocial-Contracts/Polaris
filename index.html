@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polaris Social</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <link rel="stylesheet" href="./CssMap/Messages.css">
+    <link rel="stylesheet" href="./CssMap/home.css">
+</head>
+
+<body id="home-webkit">
+    <aside id="sidebar-win">
+        <div id="logo-container">
+            <img id="logo-img" alt="Polaris Social" src="CDN/polaris.png">
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <div id="sidebar-content">
+            <button class="sidebar-button"
+            onclick="navigateTo('home', this)">
+
+                <span class="sidebar-icon">&homtht;</span>
+                <span>Home</span>
+
+            </button>
+            <button class="sidebar-button"
+            onclick="navigateTo('messages', this)">
+
+                <span class="sidebar-icon">&homtht;</span>
+                <span>Messaging</span>
+
+            </button>
+        </div>
+
+        <div id="sidebar-footer">
+            <button class="sidebar-button"
+            onclick="logout()">
+
+                <span class="sidebar-icon"><-</span>
+                <span>Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <main id="body">
+        
+        <section id="feed" class="app-page">
+            <div class="feed-container">
+
+                <header class="feed-header">
+                    <h1>Community Feed</h1>
+                    <p>See what's happening around Polaris.</p>
+                </header>
+
+                <div class="feed-composer loggedInShow">
+                    <div class="composer-avatar">
+                        <span id="composerInitial">?</span>
+                    </div>
+
+                    <div class="composer-content">
+                        <textarea
+                            id="messageInput"
+                            maxlength="4000"
+                            placeholder="What's happening?"
+                            aria-label="Write a post"
+                        ></textarea>
+
+                        <div class="composer-footer">
+                            <span class="composer-hint">
+                                Share something with the community.
+                            </span>
+
+                            <button class="message_button" type="button">
+                                Post
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feed-composer loggedInHide">
+                    <div class="composer-content">
+                        <p class="feed-login-message">
+                            Sign in to share something with the community.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="feed-label">Latest Posts</div>
+
+                <div id="content">
+                    <div class="feed-empty">
+                        Loading community posts...
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="messages" class="app-page">
+            <div id="messages-app">
+                <aside class="conversation-sidebar">
+                    <div class="sidebar-header">
+                        <div class="sidebar-heading">
+                            <div>
+                                <h2>Messages</h2>
+                                <div class="conversation-count" id="conversationCount">Loading...</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="search-wrap">
+                        <input id="searchInput" class="search-input" type="search"
+                               placeholder="Search conversations..." autocomplete="off"
+                               aria-label="Search conversations">
+                    </div>
+
+                    <div class="conversation-list" id="conversationList">
+                        <div class="loading">Connecting to Polaris...</div>
+                    </div>
+
+                    <div class="sidebar-footer">Polaris Social</div>
+                </aside>
+
+                <section class="chat-panel">
+                    <header class="chat-header">
+                        <div class="avatar" id="headerAvatar">?</div>
+                        <div>
+                            <div class="chat-user-name" id="headerName">Select a conversation</div>
+                            <div class="chat-user-status" id="headerStatus"></div>
+                        </div>
+                    </header>
+
+                    <div class="messages-scroll" id="messagesScroll">
+                        <div class="empty-chat" id="emptyChat">
+                            <strong>Your messages belong here.</strong>
+                            <p>Select a conversation to view your messages and start chatting.</p>
+                        </div>
+                        <div class="messages-list" id="messagesList" hidden></div>
+                    </div>
+
+                    <form class="composer" id="messageForm">
+                        <input id="messageInput" class="message-input" type="text"
+                               placeholder="Select a conversation first..."
+                               autocomplete="off" maxlength="4000" disabled>
+                        <button class="send-button" id="sendButton" type="submit"
+                                aria-label="Send message" title="Send message" disabled>
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M4 4.5 21 12 4 19.5l2.2-6.1L15 12l-8.8-1.4L4 4.5Z"/>
+                            </svg>
+                        </button>
+                    </form>
+                </section>
+
+                <div class="notice" id="notice" role="status" hidden></div>
+            </div>
+        </section>
+
+        <section id="home" class="app-page" hidden>
+            <header class="page-header">
+                <h1>Welcome To Polaris</h1>
+            </header>
+        </section>
+    </main>
+
+    <script src="./Scripts/tWR.js"></script>
+    <script src="./Scripts/tWR-feed.js"></script>
+</body>
+</html>
