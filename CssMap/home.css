@@ -10,6 +10,8 @@
     font-display: block;
 }
 
+
+
 /* =========================================
    GLOBAL BODY
 ========================================= */
@@ -50,6 +52,17 @@ body {
 /* =========================================
    POLARIS TOPBAR
 ========================================= */
+
+#LogoLarge
+{
+    display: block;
+}
+
+#Logo
+{
+    display: none;
+}
+
 
 .topbar {
     height: 72px;
@@ -686,9 +699,23 @@ body {
     #home {
         padding: 22px 18px 30px;
     }
+    
+
 
     #home .feed-container {
         gap: 22px;
+    }
+}
+
+@media (max-width: 650px)
+{
+    #LogoLarge
+    {
+        display: none;
+    }
+    #Logo
+    {
+        display: block;
     }
 }
 
@@ -765,7 +792,10 @@ body {
     #home #content {
         gap: 14px;
     }
+
 }
+
+
 
 /* =========================================
    RESPONSIVE: SMALL MOBILE
