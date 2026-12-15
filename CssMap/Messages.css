@@ -1,18 +1,26 @@
-        :root {
-            --background: #15171c;
-            --sidebar: #1b1e24;
-            --chat-background: #25282f;
-            --header: #292d35;
-            --surface: #2f343f;
-            --incoming: #343942;
-            --accent: #5865f2;
-            --accent-hover: #6975ff;
-            --text: #f2f3f5;
-            --muted: #9299a7;
-            --border: #30343d;
-            --online: #3ba55d;
-            --offline: #6b7280;
-        }
+@font-face {
+  font-family: 'Segoe MDL2 Assets';
+  src: url('../Fonts/MDL2.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+
+:root {
+    --background: #15171c;
+    --sidebar: #1b1e24;
+    --chat-background: #25282f;
+    --header: #292d35;
+    --surface: #2f343f;
+    --incoming: #343942;
+    --accent: #5865f2;
+    --accent-hover: #6975ff;
+    --text: #f2f3f5;
+    --muted: #9299a7;
+    --border: #30343d;
+    --online: #3ba55d;
+    --offline: #6b7280;
+}
 
         * { box-sizing: border-box; }
 
@@ -103,9 +111,11 @@
         .sidebar-icon {
             width: 20px;
             display: flex;
+            font-family: 'Segoe MDL2 Assets', Arial, Helvetica, sans-serif;
             align-items: center;
             justify-content: center;
             font-size: 17px;
+            font-weight: normal; /* Prevents bold styling from distorting icons */
         }
 
         .sidebar-divider {
@@ -130,7 +140,15 @@
         .app-page {
             width: 100%;
             height: 100%;
+            display: none;
             min-width: 0;
+        }
+
+        .FontIcon
+        {
+            font-family: "Segoe MDL2 Assets", Georgia, 'Times New Roman', Times, serif;
+            color: white;
+            font-size: medium;
         }
 
         #home {

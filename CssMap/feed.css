@@ -1,0 +1,614 @@
+/* =========================================
+   POLARIS SOCIAL - COMMUNITY FEED
+========================================= */
+
+#feed {
+    --feed-panel: #23262e;
+    --feed-surface: #2f343f;
+    --feed-border: #353944;
+    --feed-text: #f2f3f5;
+    --feed-muted: #969ba7;
+    --feed-accent: #5865f2;
+    --feed-danger: #ed4245;
+
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+
+    width: 100%;
+    min-width: 0;
+    padding: 24px;
+    box-sizing: border-box;
+
+    color: var(--feed-text);
+}
+
+/* =========================================
+   FEED HEADER
+========================================= */
+
+#feed .feed-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    width: 100%;
+    margin: 0;
+}
+
+#feed .feed-header h1,
+#feed .feed-header h2 {
+    margin: 0;
+    color: var(--feed-text);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+#feed .feed-header p {
+    margin: 6px 0 0;
+    color: var(--feed-muted);
+    font-size: 13px;
+}
+
+#feed #feedRefresh {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 10px 16px;
+
+    color: var(--feed-text);
+    background: var(--feed-panel);
+
+    border: 1px solid var(--feed-border);
+    border-radius: 9px;
+
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+#feed #feedRefresh:hover {
+    background: var(--feed-surface);
+    border-color: var(--feed-accent);
+}
+
+/* =========================================
+   POST CREATOR
+========================================= */
+
+#feed .feed-creator {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    width: 100%;
+    margin: 0;
+    padding: 20px;
+
+    background: var(--feed-panel);
+    border: 1px solid var(--feed-border);
+    border-radius: 13px;
+
+    box-sizing: border-box;
+}
+
+#feed .feed-creator-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+}
+
+#feed .feed-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 38px;
+    height: 38px;
+
+    color: white;
+    background: var(--feed-accent);
+
+    border-radius: 50%;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    overflow: hidden;
+}
+
+#feed .feed-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+#feed .feed-creator-header > div {
+    min-width: 0;
+}
+
+#feed .feed-creator-header strong {
+    display: block;
+    color: var(--feed-text);
+    font-size: 14px;
+    font-weight: 650;
+}
+
+#feed .feed-creator-header small {
+    display: block;
+    margin-top: 4px;
+    color: var(--feed-muted);
+    font-size: 12px;
+}
+
+/* Post text area */
+
+#feed #feedPostContent {
+    display: block;
+
+    width: 100%;
+    min-height: 115px;
+    max-height: 350px;
+
+    padding: 16px;
+
+    color: var(--feed-text);
+    background: var(--feed-surface);
+
+    border: 1px solid var(--feed-border);
+    border-radius: 10px;
+
+    outline: none;
+    resize: vertical;
+
+    box-sizing: border-box;
+
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.6;
+
+    transition: border-color 0.2s ease;
+}
+
+#feed #feedPostContent::placeholder {
+    color: var(--feed-muted);
+}
+
+#feed #feedPostContent:focus {
+    border-color: var(--feed-accent);
+}
+
+/* =========================================
+   CREATOR FOOTER
+========================================= */
+
+#feed .feed-creator-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    width: 100%;
+}
+
+#feed .feed-creator-tools {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+#feed .feed-upload-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 12px 16px;
+
+    color: var(--feed-text);
+    background: var(--feed-surface);
+
+    border: 1px solid var(--feed-border);
+    border-radius: 9px;
+
+    cursor: pointer;
+    font-size: 13px;
+
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+#feed .feed-upload-button:hover {
+    background: #393f4b;
+    border-color: var(--feed-accent);
+}
+
+#feed .feed-upload-button i {
+    color: var(--feed-accent);
+}
+
+#feed #feedImageCount {
+    color: var(--feed-muted);
+    font-size: 12px;
+}
+
+#feed #feedPostButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-width: 90px;
+    padding: 11px 20px;
+
+    color: white;
+    background: var(--feed-accent);
+
+    border: none;
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+#feed #feedPostButton:hover {
+    background: #4752d9;
+    transform: translateY(-1px);
+}
+
+#feed #feedPostButton:active {
+    transform: translateY(0);
+}
+
+#feed #feedPostButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Upload status */
+
+#feed #feedUploadStatus {
+    color: var(--feed-muted);
+    font-size: 12px;
+}
+
+/* =========================================
+   IMAGE PREVIEWS
+========================================= */
+
+#feed .feed-image-previews {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 12px;
+
+    width: 100%;
+}
+
+#feed .feed-image-preview {
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 1 / 1;
+
+    overflow: hidden;
+
+    background: var(--feed-surface);
+    border: 1px solid var(--feed-border);
+    border-radius: 9px;
+}
+
+#feed .feed-image-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#feed .feed-remove-image {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 26px;
+    height: 26px;
+
+    color: white;
+    background: rgba(0, 0, 0, 0.75);
+
+    border: none;
+    border-radius: 50%;
+
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+#feed .feed-remove-image:hover {
+    background: var(--feed-danger);
+}
+
+/* =========================================
+   RECENT POSTS
+========================================= */
+
+#feed .feed-posts-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    margin: 0;
+}
+
+#feed .feed-posts-header h2,
+#feed .feed-posts-header h3 {
+    margin: 0;
+    color: var(--feed-text);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+/* Important: spacing between individual posts */
+
+#feed #feedPostsContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+/* =========================================
+   POST CARDS
+========================================= */
+
+#feed .feed-post {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 20px;
+
+    background: var(--feed-panel);
+    border: 1px solid var(--feed-border);
+    border-radius: 13px;
+
+    box-sizing: border-box;
+
+    transition: border-color 0.2s ease;
+}
+
+#feed .feed-post:hover {
+    border-color: #454b59;
+}
+
+/* Post header */
+
+#feed .feed-post-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    width: 100%;
+}
+
+#feed .feed-post-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    min-width: 0;
+}
+
+#feed .feed-post-author-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    min-width: 0;
+}
+
+#feed .feed-post-author-details strong {
+    color: var(--feed-text);
+    font-size: 14px;
+    font-weight: 650;
+}
+
+#feed .feed-post-author-details small {
+    color: var(--feed-muted);
+    font-size: 12px;
+}
+
+/* Delete button */
+
+#feed .feed-delete-post {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    color: var(--feed-muted);
+    background: transparent;
+
+    border: none;
+    border-radius: 8px;
+
+    cursor: pointer;
+    transition: color 0.2s ease, background 0.2s ease;
+}
+
+#feed .feed-delete-post:hover {
+    color: var(--feed-danger);
+    background: rgba(237, 66, 69, 0.12);
+}
+
+/* Post content */
+
+#feed .feed-post-content {
+    color: var(--feed-text);
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+/* Post images */
+
+#feed .feed-post-images {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+
+    width: 100%;
+    overflow: hidden;
+
+    border-radius: 10px;
+}
+
+#feed .feed-post-images img {
+    display: block;
+
+    width: 100%;
+    max-height: 420px;
+    min-height: 150px;
+
+    object-fit: cover;
+    border-radius: 8px;
+
+    cursor: pointer;
+}
+
+#feed .feed-post-images img:only-child {
+    grid-column: 1 / -1;
+    max-height: 550px;
+}
+
+/* Post footer */
+
+#feed .feed-post-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding-top: 12px;
+
+    border-top: 1px solid var(--feed-border);
+}
+
+/* =========================================
+   LOADING AND EMPTY STATES
+========================================= */
+
+#feed .feed-loading,
+#feed .feed-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 70px;
+
+    margin: 0;
+    padding: 24px;
+
+    color: var(--feed-muted);
+    background: var(--feed-panel);
+
+    border: 1px solid var(--feed-border);
+    border-radius: 12px;
+
+    box-sizing: border-box;
+
+    font-size: 13px;
+    text-align: center;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+    #feed {
+        gap: 20px;
+        padding: 16px;
+    }
+
+    #feed .feed-header {
+        align-items: flex-start;
+    }
+
+    #feed .feed-header h1,
+    #feed .feed-header h2 {
+        font-size: 21px;
+    }
+
+    #feed .feed-creator {
+        padding: 16px;
+        gap: 14px;
+    }
+
+    #feed .feed-post {
+        padding: 16px;
+    }
+
+    #feed #feedPostsContainer {
+        gap: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    #feed {
+        gap: 16px;
+        padding: 12px;
+    }
+
+    #feed .feed-header {
+        flex-direction: column;
+    }
+
+    #feed #feedRefresh {
+        width: 100%;
+    }
+
+    #feed .feed-creator-footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    #feed .feed-creator-tools {
+        justify-content: space-between;
+    }
+
+    #feed #feedPostButton {
+        width: 100%;
+    }
+
+    #feed .feed-post-images {
+        grid-template-columns: 1fr;
+    }
+}

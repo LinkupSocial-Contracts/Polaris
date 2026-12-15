@@ -3,177 +3,628 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Polaris Social</title>
 
+    <!-- Supabase -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+    <!-- Stylesheets -->
     <link rel="stylesheet" href="./CssMap/Messages.css">
     <link rel="stylesheet" href="./CssMap/home.css">
+    <link rel="stylesheet" href="./CssMap/feed.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="./CDN/Polaris_Favicon.png">
 </head>
 
 <body id="home-webkit">
+
+    <!-- =====================================================
+         APPLICATION SIDEBAR
+    ====================================================== -->
+
     <aside id="sidebar-win">
+
         <div id="logo-container">
-            <img id="logo-img" alt="Polaris Social" src="CDN/polaris.png">
+            <img
+                id="logo-img"
+                alt="Polaris Social"
+                src="./CDN/polaris.png"
+            >
         </div>
 
         <div class="sidebar-divider"></div>
 
         <div id="sidebar-content">
-            <button class="sidebar-button active"
-            onclick="navigateTo('feed', this)">
 
-                <span class="sidebar-icon">&homtht;</span>
+            <button
+                class="sidebar-button active"
+                type="button"
+                onclick="navigateTo('home', this)"
+            >
+                <span class="sidebar-icon">&#xE80F;</span>
                 <span>Home</span>
-
             </button>
-            <button class="sidebar-button"
-            onclick="navigateTo('messages', this)">
 
-                <span class="sidebar-icon">&homtht;</span>
+            <button
+                class="sidebar-button"
+                type="button"
+                onclick="navigateTo('feed', this)"
+            >
+                <span class="sidebar-icon">&#xE7BC;</span>
+                <span>Feed</span>
+            </button>
+
+            <button
+                class="sidebar-button"
+                type="button"
+                onclick="navigateTo('messages', this)"
+            >
+                <span class="sidebar-icon" aria-hidden="true">&#xE8F2;</span>
                 <span>Messaging</span>
-
             </button>
+
         </div>
 
         <div id="sidebar-footer">
-            <button class="sidebar-button"
-            onclick="logout()">
 
-                <span class="sidebar-icon"><-</span>
+            <button
+                class="sidebar-button loggedInShow"
+                type="button"
+                onclick="logout()"
+            >
+                <span class="sidebar-icon">&#xE72B;</span>
                 <span>Logout</span>
             </button>
-            <button class="sidebar-button"
-            onclick="window.location.href='../WebVer'">
 
-                <span class="sidebar-icon">UI</span>
-                <span>Old UI</span>
-
+            <button
+                class="sidebar-button loggedInHide"
+                type="button"
+                onclick="window.location.href='./Auth/'"
+            >
+                <span class="sidebar-icon">&#xEBE7;</span>
+                <span>Sign In</span>
             </button>
+
+            <button
+                class="sidebar-button"
+                type="button"
+                onclick="window.location.href='../WebVer'"
+            >
+                <span class="sidebar-icon">&#xE81C;</span>
+                <span>Old UI</span>
+            </button>
+
         </div>
+
     </aside>
 
+
+    <!-- =====================================================
+         MAIN APPLICATION
+    ====================================================== -->
+
     <main id="body">
-        
-        <section id="feed" class="app-page">
+
+        <!-- =================================================
+             TOPBAR
+        ================================================== -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <div class="topbar-mobile-logo">
+                    <img src="./CDN/polaris.png" alt="Polaris">
+                </div>
+
+                <div class="topbar-page-info">
+                    <h2 id="topbarPageTitle">Welcome</h2>
+
+                    <span id="topbarPageSubtitle">
+                        Your Polaris Social dashboard
+                    </span>
+                </div>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <div class="topbar-search">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="10.8" cy="10.8" r="6.8"/>
+                        <path d="m16 16 5 5"/>
+                    </svg>
+
+                    <input
+                        type="search"
+                        placeholder="Search Polaris..."
+                        aria-label="Search Polaris"
+                    >
+
+                    <span class="search-shortcut">CTRL K</span>
+
+                </div>
+
+
+                <button
+                    class="topbar-icon-button"
+                    type="button"
+                    aria-label="Notifications"
+                    title="Notifications"
+                >
+                    <p class="FontIcon">&#xEA8F;</p>
+                    <span class="notification-indicator"></span>
+                </button>
+
+
+                <div class="topbar-divider"></div>
+
+
+                <button class="topbar-profile" type="button">
+
+                    <div class="topbar-avatar" id="topbarAvatar">
+                        ?
+                    </div>
+
+                    <div class="topbar-user-info">
+
+                        <span id="topbarUsername">
+                            Loading...
+                        </span>
+
+                        <small id="topbarUserStatus">
+                            Polaris Member
+                        </small>
+
+                    </div>
+
+                    <svg class="profile-chevron" viewBox="0 0 24 24">
+                        <path d="m7 10 5 5 5-5"/>
+                    </svg>
+
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- =================================================
+             HOME PAGE
+             Original text-only posts table
+        ================================================== -->
+
+        <section
+            id="home"
+            class="app-page active"
+            style="display: block;"
+        >
+
             <div class="feed-container">
 
                 <header class="feed-header">
                     <h1>Community Feed</h1>
-                    <p>See what's happening around Polaris.</p>
+
+                    <p>
+                        See what's happening around Polaris.
+                    </p>
                 </header>
 
+
+                <!-- Signed-in composer -->
+
                 <div class="feed-composer loggedInShow">
+
                     <div class="composer-avatar">
                         <span id="composerInitial">?</span>
                     </div>
 
                     <div class="composer-content">
+
                         <textarea
-                            id="messageInput"
+                            id="postInput"
                             maxlength="4000"
                             placeholder="What's happening?"
                             aria-label="Write a post"
                         ></textarea>
 
                         <div class="composer-footer">
+
                             <span class="composer-hint">
                                 Share something with the community.
                             </span>
 
-                            <button class="message_button" type="button">
+                            <button
+                                class="message_button"
+                                type="button"
+                            >
                                 Post
                             </button>
+
                         </div>
+
                     </div>
+
                 </div>
 
+
+                <!-- Signed-out composer -->
+
                 <div class="feed-composer loggedInHide">
+
                     <div class="composer-content">
+
                         <p class="feed-login-message">
                             Sign in to share something with the community.
                         </p>
+
                     </div>
+
                 </div>
 
-                <div class="feed-label">Latest Posts</div>
+
+                <div class="feed-label">
+                    Latest Posts
+                </div>
+
+
+                <!-- Original posts table output -->
 
                 <div id="content">
+
                     <div class="feed-empty">
                         Loading community posts...
                     </div>
+
                 </div>
 
             </div>
+
         </section>
 
-        <section id="messages" class="app-page">
-            <div id="messages-app">
-                <aside class="conversation-sidebar">
-                    <div class="sidebar-header">
-                        <div class="sidebar-heading">
-                            <div>
-                                <h2>Messages</h2>
-                                <div class="conversation-count" id="conversationCount">Loading...</div>
-                            </div>
-                        </div>
+
+        <!-- =================================================
+             IMAGE-CAPABLE COMMUNITY FEED
+             Uses the separate feed.js and feed table
+        ================================================== -->
+
+        <section
+            id="feed"
+            class="app-page"
+            style="display: none;"
+        >
+
+            <div class="feed-header">
+
+                <div>
+                    <h1>Home Feed</h1>
+
+                    <p>
+                        See what's happening in your community.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    id="feedRefresh"
+                >
+                    ↻ Refresh
+                </button>
+
+            </div>
+
+
+            <!-- Image feed composer -->
+
+            <div class="feed-creator">
+
+                <div class="feed-creator-header">
+
+                    <div
+                        class="feed-avatar"
+                        id="feedCreatorAvatar"
+                    >
+                        ?
                     </div>
+
+                    <div>
+
+                        <strong id="feedCreatorUsername">
+                            Loading...
+                        </strong>
+
+                        <span>
+                            Share something with your community
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <textarea
+                    id="feedPostContent"
+                    placeholder="What's on your mind?"
+                    maxlength="5000"
+                ></textarea>
+
+
+                <div
+                    id="feedImagePreviews"
+                    class="feed-image-previews"
+                ></div>
+
+
+                <div class="feed-creator-footer">
+
+                    <div class="feed-creator-tools">
+
+                        <label
+                            for="feedImageUpload"
+                            class="feed-upload-button"
+                        >
+                            <span>＋</span>
+                            Add Images
+                        </label>
+
+                        <input
+                            type="file"
+                            id="feedImageUpload"
+                            accept="image/*"
+                            multiple
+                            hidden
+                        >
+
+                        <span id="feedImageCount">
+                            0 / 10 images
+                        </span>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        id="feedPostButton"
+                    >
+                        Post
+                    </button>
+
+                </div>
+
+
+                <div id="feedUploadStatus"></div>
+
+            </div>
+
+
+            <div class="feed-posts-header">
+                <h2>Recent Posts</h2>
+            </div>
+
+
+            <!-- Image feed posts output -->
+
+            <div id="feedPostsContainer">
+
+                <div class="feed-loading">
+                    Loading posts...
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             MESSAGING PAGE
+        ================================================== -->
+
+        <section
+            id="messages"
+            class="app-page"
+            style="display: none;"
+        >
+
+            <div id="messages-app">
+
+
+                <!-- Conversation Sidebar -->
+
+                <aside class="conversation-sidebar">
+
+                    <div class="sidebar-header">
+
+                        <div class="sidebar-heading">
+
+                            <div>
+
+                                <h2>Messages</h2>
+
+                                <div
+                                    class="conversation-count"
+                                    id="conversationCount"
+                                >
+                                    Loading...
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Conversation Search -->
 
                     <div class="search-wrap">
-                        <input id="searchInput" class="search-input" type="search"
-                               placeholder="Search conversations..." autocomplete="off"
-                               aria-label="Search conversations">
+
+                        <input
+                            id="searchInput"
+                            class="search-input"
+                            type="search"
+                            placeholder="Search conversations..."
+                            autocomplete="off"
+                            aria-label="Search conversations"
+                        >
+
                     </div>
 
-                    <div class="conversation-list" id="conversationList">
-                        <div class="loading">Connecting to Polaris...</div>
+
+                    <!-- Conversation List -->
+
+                    <div
+                        class="conversation-list"
+                        id="conversationList"
+                    >
+
+                        <div class="loading">
+                            Connecting to Polaris...
+                        </div>
+
                     </div>
 
-                    <div class="sidebar-footer">Polaris Social</div>
+
+                    <div class="sidebar-footer">
+                        Polaris Social
+                    </div>
+
                 </aside>
 
+
+                <!-- Chat Panel -->
+
                 <section class="chat-panel">
+
+
+                    <!-- Chat Header -->
+
                     <header class="chat-header">
-                        <div class="avatar" id="headerAvatar">?</div>
-                        <div>
-                            <div class="chat-user-name" id="headerName">Select a conversation</div>
-                            <div class="chat-user-status" id="headerStatus"></div>
+
+                        <div
+                            class="avatar"
+                            id="headerAvatar"
+                        >
+                            ?
                         </div>
+
+                        <div>
+
+                            <div
+                                class="chat-user-name"
+                                id="headerName"
+                            >
+                                Select a conversation
+                            </div>
+
+                            <div
+                                class="chat-user-status"
+                                id="headerStatus"
+                            ></div>
+
+                        </div>
+
                     </header>
 
-                    <div class="messages-scroll" id="messagesScroll">
-                        <div class="empty-chat" id="emptyChat">
-                            <strong>Your messages belong here.</strong>
-                            <p>Select a conversation to view your messages and start chatting.</p>
+
+                    <!-- Message History -->
+
+                    <div
+                        class="messages-scroll"
+                        id="messagesScroll"
+                    >
+
+                        <div
+                            class="empty-chat"
+                            id="emptyChat"
+                        >
+
+                            <strong>
+                                Your messages belong here.
+                            </strong>
+
+                            <p>
+                                Select a conversation to view your
+                                messages and start chatting.
+                            </p>
+
                         </div>
-                        <div class="messages-list" id="messagesList" hidden></div>
+
+
+                        <div
+                            class="messages-list"
+                            id="messagesList"
+                            hidden
+                        ></div>
+
                     </div>
 
-                    <form class="composer" id="messageForm">
-                        <input id="messageInput" class="message-input" type="text"
-                               placeholder="Select a conversation first..."
-                               autocomplete="off" maxlength="4000" disabled>
-                        <button class="send-button" id="sendButton" type="submit"
-                                aria-label="Send message" title="Send message" disabled>
+
+                    <!-- Message Composer -->
+
+                    <form
+                        class="composer"
+                        id="messageForm"
+                    >
+
+                        <input
+                            id="messageInput"
+                            class="message-input"
+                            type="text"
+                            placeholder="Select a conversation first..."
+                            autocomplete="off"
+                            maxlength="4000"
+                            disabled
+                        >
+
+                        <button
+                            class="send-button"
+                            id="sendButton"
+                            type="submit"
+                            aria-label="Send message"
+                            title="Send message"
+                            disabled
+                        >
+
                             <svg viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M4 4.5 21 12 4 19.5l2.2-6.1L15 12l-8.8-1.4L4 4.5Z"/>
                             </svg>
+
                         </button>
+
                     </form>
+
                 </section>
 
-                <div class="notice" id="notice" role="status" hidden></div>
+
+                <!-- Notifications -->
+
+                <div
+                    class="notice"
+                    id="notice"
+                    role="status"
+                    hidden
+                ></div>
+
             </div>
+
         </section>
 
-        <section id="home" class="app-page" hidden>
-            <header class="page-header">
-                <h1>Welcome To Polaris</h1>
-            </header>
-        </section>
     </main>
 
+
+    <!-- =====================================================
+         APPLICATION SCRIPTS
+    ====================================================== -->
+
+    <!-- Main application: auth, navigation, messages, old posts -->
     <script src="./Scripts/tWR.js"></script>
-    <script src="./Scripts/tWR-feed.js"></script>
+
+    <!-- Separate image-capable feed -->
+    <script src="./Scripts/Feed.js"></script>
+
 </body>
 </html>
