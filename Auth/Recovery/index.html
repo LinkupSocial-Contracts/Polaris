@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Reset</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="../styles.css">
+
+</head>
+<body>
+
+<div class="card">
+  <div id="request-section">
+    <h2>Forgot Password</h2>
+    <form id="forgot-form">
+      <input type="email" id="email" placeholder="Enter your email" required />
+      <button type="submit">Send Reset Link</button>
+    </form>
+  </div>
+</div>
+
+<div class="card" id="update-section" style="display: none;">
+  <!-- View 2: Set New Password (Shown only after clicking email link) -->
+  <div>
+    <h2>Set New Password</h2>
+    <form id="update-form">
+      <input type="password" id="new-password" placeholder="Enter new password" minlength="6" required />
+      <button type="submit">Update Password</button>
+    </form>
+  </div>
+</div>
+
+  <p id="message1"></p>
+
+  <script>
+    const supabaseUrl = 'https://paotmlgoayixvwozvohp.supabase.co';
+    const supabaseKey = 'sb_publishable_XX-Ofl8fQ1JL7n6Ei6kFdw_sb5bT-xk';
+    const _supabase = supabase.createClient(supabaseUrl, supabaseKey);
+
+    const requestSection = document.getElementById('request-section');
+    const updateSection = document.getElementById('update-section');
+    const msg = document.getElementById('message');
+    const msg1 = document.getElementById('message1');
+
+    // 1. Listen for the recovery event when redirected back from email
+    _supabase.auth.onAuthStateChange((event, session) => {
+      if (event === 'PASSWORD_RECOVERY') {
+        requestSection.style.display = 'none';
+        updateSection.style.display = 'block';
+        msg.textContent = '';
+        msg1.textContent = '';
+      }
+    });
+
+    // 2. Handle sending the reset email
+    document.getElementById('forgot-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      msg.textContent = 'Sending...';
+      msg2.textContent = 'Sending...';
+
+      // Strips any existing URL hashes/queries and redirects right back to this exact page
+      const currentPageUrl = window.location.origin + window.location.pathname;
+
+      const { error } = await _supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: currentPageUrl,
+      });
+
+      if (error) {
+        msg.textContent = 'Error: ' + error.message;
+        msg1.textContent = 'Error: ' + error.message;
+      } else {
+        msg.textContent = 'Check your email for the password reset link.';
+        msg1.textContent = 'Check your email for the password reset link.';
+      }
+    });
+
+    // 3. Handle saving the new password
+    document.getElementById('update-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const newPassword = document.getElementById('new-password').value;
+      msg.textContent = 'Updating...';
+      msg1.textContent = 'Updating...';
+
+      const { error } = await _supabase.auth.updateUser({
+        password: newPassword
+      });
+
+      if (error) {
+        msg.textContent = 'Error: ' + error.message;
+        msg1.textContent = 'Error: ' + error.message;
+      } else {
+        msg.textContent = 'Password updated successfully!';
+        msg1.textContent = 'Password updated successfully!';
+        updateSection.style.display = 'none';
+        
+        // Clean the recovery tokens out of the URL bar
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+    });
+  </script>
+</body>
+</html>

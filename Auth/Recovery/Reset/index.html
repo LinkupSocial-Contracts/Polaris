@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Reset Password</title>
+  <script src="https://jsdelivr.net"></script>
+</head>
+<body>
+  <div id="status">Verifying reset link...</div>
+
+  <!-- Hidden until Supabase confirms the recovery session -->
+  <form id="update-form" style="display: none;">
+    <input type="password" id="new-password" placeholder="Enter new password" minlength="6" required />
+    <button type="submit">Update Password</button>
+  </form>
+
+  <script>
+    const supabaseUrl = 'https://paotmlgoayixvwozvohp.supabase.co';
+    const supabaseKey = 'sb_publishable_XX-Ofl8fQ1JL7n6Ei6kFdw_sb5bT-xk';
+    const _supabase = supabase.createClient(supabaseUrl, supabaseKey);
+
+    const statusDiv = document.getElementById('status');
+    const updateForm = document.getElementById('update-form');
+
+    // Listen for the recovery event triggered by the email link
+    _supabase.auth.onAuthStateChange((event, session) => {
+      if (event === 'PASSWORD_RECOVERY') {
+        statusDiv.textContent = 'Enter your new password below:';
+        updateForm.style.display = 'block';
+      }
+    });
+
+    updateForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const newPassword = document.getElementById('new-password').value;
+
+      const { data, error } = await _supabase.auth.updateUser({
+        password: newPassword
+      });
+
+      if (error) {
+        statusDiv.textContent = 'Error: ' + error.message;
+      } else {
+        statusDiv.textContent = 'Password updated! Redirecting to login...';
+        updateForm.style.display = 'none';
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 2000);
+      }
+    });
+  </script>
+</body>
+</html>
