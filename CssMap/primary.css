@@ -1,0 +1,113 @@
+/* =========================================
+   FLOATING NOTIFICATION PANEL
+========================================= */
+
+.container_float {
+    display: none;
+    position: fixed;
+    top: 85px;
+    right: 20px;
+
+    width: 300px;
+    min-height: 100px;
+    max-height: 400px;
+
+    padding: 16px;
+    box-sizing: border-box;
+
+    background: #23262E;
+    border: 1px solid #343842;
+    border-radius: 12px;
+
+    color: #E6E8EE;
+    font-family: "Segoe UI", sans-serif;
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.35),
+        0 2px 8px rgba(0, 0, 0, 0.15);
+
+    z-index: 1000;
+    overflow-y: auto;
+
+    animation: notificationSlideIn 0.25s ease-out;
+}
+
+/* =========================================
+   CLOSE BUTTON
+========================================= */
+
+.container_float button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-left: auto;
+    margin-right: 0;
+
+    width: 28px;
+    height: 28px;
+    padding: 0;
+
+    background: #2F343F;
+    border: none;
+    border-radius: 7px;
+
+    color: #AEB4C0;
+    font-size: 16px;
+
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.container_float button:hover {
+    background: #3B404D;
+    color: #FFFFFF;
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+.container_float::-webkit-scrollbar {
+    width: 5px;
+}
+
+.container_float::-webkit-scrollbar-thumb {
+    background: #454B59;
+    border-radius: 10px;
+}
+
+/* =========================================
+   ANIMATION
+========================================= */
+
+@keyframes notificationSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(15px) translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0) translateY(0);
+    }
+}
+
+.container_empty
+{
+    background-color: #343842;
+    border-radius: 4px;
+    padding: 10px;
+    justify-content: center;
+    text-align: center;
+    align-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.container_head
+{
+    display: flex;
+    gap: 10px;         /* Adds clean spacing between the 2 items */
+    align-items: center; /* Keeps them vertically aligned */
+}

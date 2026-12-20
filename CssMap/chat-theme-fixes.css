@@ -1,0 +1,40 @@
+/* Polaris chat layout and charcoal/pastel theme consistency. Load after all existing CSS. */
+:root{--polaris-bg:#1b1b20;--polaris-panel:#292830;--polaris-rail:#24232a;--polaris-border:#48424e;--polaris-text:#f4eff6;--polaris-muted:#b8afbf;--polaris-accent:#cdb8e9}
+html[data-theme="light"]{--polaris-bg:#f7f5f8;--polaris-panel:#fff;--polaris-rail:#f0edf3;--polaris-border:#e1dce6;--polaris-text:#302a37;--polaris-muted:#756b7e;--polaris-accent:#76608d}
+html,body{min-height:100%;}
+#body{display:flex!important;flex-direction:column!important;min-height:0!important;height:100dvh!important;overflow:hidden!important}
+#body>.topbar{display:flex!important;flex:0 0 72px!important;height:72px!important;min-height:72px!important;position:relative!important;z-index:30!important;background:var(--polaris-rail)!important;border-bottom:1px solid var(--polaris-border)!important}
+#body>.app-page{flex:1 1 auto!important;height:auto!important;min-height:0!important;overflow:auto}
+#body>#messages{overflow:hidden!important}
+#messages #messages-app{height:100%!important;min-height:0!important;overflow:hidden!important;background:var(--polaris-bg)!important}
+#messages #messages-app .conversation-sidebar{min-height:0!important;background:var(--polaris-rail)!important;border-color:var(--polaris-border)!important}
+#messages #messages-app .conversation-list{min-height:0!important;overflow-y:auto!important}
+#messages #messages-app .chat-panel{display:flex!important;flex-direction:column!important;min-width:0!important;min-height:0!important;height:100%!important;overflow:hidden!important;background:var(--polaris-bg)!important}
+#messages #messages-app .chat-header{display:flex!important;visibility:visible!important;opacity:1!important;flex:0 0 68px!important;min-height:68px!important;max-height:68px!important;position:relative!important;z-index:2!important;background:var(--polaris-panel)!important;border-color:var(--polaris-border)!important;color:var(--polaris-text)!important}
+#messages #messages-app .chat-user-name{color:var(--polaris-text)!important;overflow-wrap:anywhere}
+#messages #messages-app .chat-user-status{color:var(--polaris-muted)!important}
+#messages #messages-app .chat-user-status.online{color:#78c6a0!important}
+#messages #messages-app .messages-scroll{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important}
+#messages #messages-app .composer{flex:0 0 auto!important;background:var(--polaris-panel)!important;border-top:1px solid var(--polaris-border)!important}
+#messages #messages-app .conversation-name{color:var(--polaris-text)!important}
+#messages #messages-app .conversation-preview,#messages #messages-app .conversation-count{color:var(--polaris-muted)!important}
+#messages #messages-app .conversation-item.active{background:color-mix(in srgb,var(--polaris-accent) 20%,var(--polaris-panel))!important}
+#messages #messages-app .search-input,#messages #messages-app .message-input{background:var(--polaris-panel)!important;border-color:var(--polaris-border)!important;color:var(--polaris-text)!important}
+#messages #messages-app .message-row.sent .message-bubble{background:#675477!important;color:#fff!important}
+#messages #messages-app .message-row.received .message-bubble{background:#3c3744!important;color:#f7f2f8!important}
+html[data-theme="light"] #messages #messages-app .message-row.sent .message-bubble{background:#79618e!important;color:#fff!important}
+html[data-theme="light"] #messages #messages-app .message-row.received .message-bubble{background:#eee8f3!important;color:#34283c!important}
+@media(max-width:600px){#body>.topbar{flex-basis:62px!important;height:62px!important;min-height:62px!important}#messages #messages-app .chat-header{padding-inline:12px!important}}
+/* Theme controls and non-chat surfaces */
+html[data-theme="light"] body,html[data-theme="light"] #body,html[data-theme="light"] .app-page{background:#f7f5f8!important;color:#302a37!important}
+html:not([data-theme="light"]) body,html:not([data-theme="light"]) #body,html:not([data-theme="light"]) .app-page{background:#1b1b20!important;color:#f4eff6!important}
+html[data-theme="light"] #sidebar-win{background:#f0edf3!important;border-color:#e1dce6!important}
+html:not([data-theme="light"]) #sidebar-win{background:#24232a!important;border-color:#48424e!important}
+html[data-theme="light"] .topbar-page-info h2,html[data-theme="light"] .topbar-user-info span{color:#302a37!important}
+html:not([data-theme="light"]) .topbar-page-info h2,html:not([data-theme="light"]) .topbar-user-info span{color:#f4eff6!important}
+html[data-theme="light"] .topbar-page-info span{color:#756b7e!important}
+html:not([data-theme="light"]) .topbar-page-info span{color:#b8afbf!important}
+.polaris-theme-toggle{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;min-height:36px;border-radius:10px;border:1px solid #665670;background:#42384b;color:#f3e5fa;font-size:12px;font-weight:650;cursor:pointer;white-space:nowrap}
+html[data-theme="light"] .polaris-theme-toggle{background:#eee6f4;color:#5a4670;border-color:#d9c8e6}
+.polaris-theme-toggle:focus-visible{outline:2px solid #b89fd4;outline-offset:3px}
+@media(max-width:480px){.polaris-theme-toggle .theme-label{display:none}.polaris-theme-toggle{padding:8px}}

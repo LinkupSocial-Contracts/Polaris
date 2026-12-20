@@ -1,0 +1,9 @@
+body{background:radial-gradient(circle at 15% 15%,#403447,transparent 45%),#1b1b20!important;color:#f4eff6!important}
+.card{background:#2a2931!important;border-color:#514958!important}
+.brand_icon,.primary_button{background:#cdb8e9!important;color:#28222f!important}
+input:not([type=checkbox]){background:#24232b!important;color:#fff!important;border-color:#514958!important}
+html[data-theme="light"] body{background:#f7f5f8!important;color:#302a37!important}
+html[data-theme="light"] .card{background:#fff!important;border-color:#e1dce6!important}
+html[data-theme="light"] .brand,html[data-theme="light"] .page_header h1,html[data-theme="light"] label{color:#302a37!important}
+html[data-theme="light"] input:not([type=checkbox]){background:#faf8fc!important;color:#302a37!important;border-color:#e1dce6!important}
+html[data-theme="light"] .primary_button{background:#76608d!important;color:#fff!important}

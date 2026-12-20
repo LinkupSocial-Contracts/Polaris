@@ -1,0 +1,46 @@
+/* Daylight palette: deliberate warm neutrals, crisp borders, restrained sage accents. */
+html[data-theme="light"]{color-scheme:light;--ink:#1d2925;--sub:#63716b;--line:#d9e1da;--canvas:#f4f6f2;--rail:#edf1eb;--panel:#fff;--raised:#f0f4ee;--accent:#426c4c;--accent-ink:#fff}
+html[data-theme="light"],html[data-theme="light"] body,html[data-theme="light"] body#home-webkit{background:var(--canvas)!important;color:var(--ink)!important}
+html[data-theme="light"] #sidebar-win{background:#edf1eb!important;border-color:#d7e0d7!important}
+html[data-theme="light"] #logo-container,html[data-theme="light"] #sidebar-footer{border-color:#d7e0d7!important}
+html[data-theme="light"] .sidebar-button{color:#48594e!important}
+html[data-theme="light"] .sidebar-button:hover{background:#dfe9dd!important;color:#213b29!important}
+html[data-theme="light"] .sidebar-button.active,html[data-theme="light"] .sidebar-button.selected{background:#d6e6d4!important;border-color:#b6cfb5!important;color:#245b38!important}
+html[data-theme="light"] .topbar{background:#fff!important;border-color:#dce4dc!important}
+html[data-theme="light"] .topbar-page-info h2,html[data-theme="light"] .topbar-user-info span{color:#203029!important}
+html[data-theme="light"] .topbar-page-info span,html[data-theme="light"] .topbar-user-info small{color:#67776e!important}
+html[data-theme="light"] .topbar-search{background:#f2f5f0!important;border-color:#d6e0d6!important}
+html[data-theme="light"] .topbar-search input{color:#203029!important}
+html[data-theme="light"] .topbar-profile:hover,html[data-theme="light"] .topbar-icon-button:hover{background:#e8eee7!important}
+html[data-theme="light"] .topbar-icon-button .FontIcon{color:#4e6054!important}
+html[data-theme="light"] .app-page,html[data-theme="light"] #body{background:var(--canvas)!important;color:var(--ink)!important}
+html[data-theme="light"] #home,html[data-theme="light"] #feed{--home-panel:#fff;--home-surface:#f3f6f2;--home-border:#dbe4dc;--home-text:#233129;--home-muted:#6c7971;--home-accent:#426c4c;--feed-panel:#fff;--feed-surface:#f3f6f2;--feed-border:#dbe4dc;--feed-text:#233129;--feed-muted:#6c7971;--feed-accent:#426c4c}
+html[data-theme="light"] #home .feed-composer,html[data-theme="light"] #home .post,html[data-theme="light"] #feed .feed-creator,html[data-theme="light"] #feed .feed-post{background:#fff!important;border-color:#dbe4dc!important;box-shadow:0 8px 25px #22382a0b!important}
+html[data-theme="light"] #home .post:hover,html[data-theme="light"] #feed .feed-post:hover{background:#fcfdfb!important;border-color:#9ab69d!important}
+html[data-theme="light"] #home .feed-header h1,html[data-theme="light"] #feed .feed-header h1,html[data-theme="light"] #home .feed-label,html[data-theme="light"] #feed .feed-posts-header h2{color:#203129!important}
+html[data-theme="light"] #home .composer-avatar,html[data-theme="light"] #home .post_avatar,html[data-theme="light"] #feed .feed-avatar{background:#e0eddb!important;border-color:#c2d7bc!important;color:#315e39!important}
+html[data-theme="light"] #home #postInput,html[data-theme="light"] #feed #feedPostContent{background:#f5f8f3!important;border-color:#d6e0d6!important;color:#25352b!important}
+html[data-theme="light"] #home .message_button,html[data-theme="light"] #feed #feedPostButton{background:#426c4c!important;color:#fff!important}
+html[data-theme="light"] #home .message_button:hover,html[data-theme="light"] #feed #feedPostButton:hover{background:#305b3c!important}
+html[data-theme="light"] #feed #feedRefresh,html[data-theme="light"] #feed .feed-upload-button{background:#edf3eb!important;border-color:#cfded0!important;color:#31543b!important}
+html[data-theme="light"] #home .post_user,html[data-theme="light"] #feed .feed-post-author-details strong{color:#1c2c22!important}
+html[data-theme="light"] #home .post_content,html[data-theme="light"] #feed .feed-post-content{color:#33433a!important}
+html[data-theme="light"] #home .post_date,html[data-theme="light"] #feed .feed-post-author-details small{color:#6c7d71!important}
+html[data-theme="light"] #feed .feed-post-footer{color:#567b5b!important}
+html[data-theme="light"] #home .feed-empty,html[data-theme="light"] #feed .feed-empty,html[data-theme="light"] #feed .feed-loading{background:#fff!important;border-color:#bfd0bf!important;color:#6c7d71!important}
+html[data-theme="light"] #messages,html[data-theme="light"] #messages-app,html[data-theme="light"] #messages .chat-panel{background:#f4f6f2!important}
+html[data-theme="light"] #messages .conversation-sidebar,html[data-theme="light"] #messages .sidebar-header,html[data-theme="light"] #messages .sidebar-footer{background:#fff!important;border-color:#dbe4dc!important}
+html[data-theme="light"] #messages .conversation-item{color:#293a30!important}
+html[data-theme="light"] #messages .conversation-item:hover{background:#edf3ec!important}
+html[data-theme="light"] #messages .conversation-item.active{background:#dcebdd!important}
+html[data-theme="light"] #messages .search-input,html[data-theme="light"] #messages .search-wrap input{background:#f3f7f2!important;border-color:#d6e1d5!important;color:#25352b!important}
+html[data-theme="light"] #messages .chat-header,html[data-theme="light"] #messages .composer{background:#fff!important;border-color:#dbe4dc!important}
+html[data-theme="light"] #messages .message-row.sent .message-bubble{background:#416e4e!important;color:#fff!important}
+html[data-theme="light"] #messages .message-row.received .message-bubble{background:#e5eee4!important;color:#26392b!important}
+html[data-theme="light"] #messages .message-input{background:#f3f7f2!important;border-color:#d2ded1!important;color:#26392b!important}
+html[data-theme="light"] .container_float{background:#fff!important;color:#233129!important;border-color:#d5e1d6!important;box-shadow:0 18px 50px #1a3a2526!important}
+.polaris-theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:7px 12px;background:#2c4038;color:#e8f3e5;border:1px solid #4b6555;border-radius:10px;font-size:12px;font-weight:650;cursor:pointer;white-space:nowrap}
+.polaris-theme-toggle:hover{filter:brightness(1.13)}
+html[data-theme="light"] .polaris-theme-toggle{background:#edf3ea;color:#345c3d;border-color:#cbdccc}
+.polaris-theme-toggle:focus-visible{outline:2px solid #9abf82;outline-offset:3px}
+@media(max-width:480px){.polaris-theme-toggle{padding:8px;min-width:38px}.polaris-theme-toggle .theme-label{display:none}}

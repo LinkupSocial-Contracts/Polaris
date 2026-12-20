@@ -86,6 +86,37 @@ function getInitial(username) {
 }
 
 
+function getTimeOfDay() {
+    const hour = new Date().getHours();
+
+    if (hour >= 5 && hour < 12) {
+        return "Good morning";
+    }
+
+    if (hour >= 12 && hour < 17) {
+        return "Good afternoon";
+    }
+
+    return "Good evening";
+}
+
+function updateGreeting(profile = currentProfile) {
+    const greeting = $("greeting");
+
+    if (!greeting) return;
+
+    const username =
+        profile?.username ||
+        currentUser?.user_metadata?.username ||
+        currentUser?.email?.split("@")[0] ||
+        "there";
+
+    document.getElementById("greeting").textContent = `${getTimeOfDay()}, ${username}`;
+}
+
+updateGreeting();
+
+
 function formatTime(value) {
     if (!value) return "";
 
@@ -273,6 +304,8 @@ async function updateAuthenticationUI() {
     feedUser = currentUser;
     feedProfile = currentProfile;
 
+    updateGreeting(currentProfile);
+
     const loggedInElements =
         $$(".loggedInShow");
 
@@ -355,6 +388,34 @@ async function updateAuthenticationUI() {
 
 
 /* =========================================================
+   FLOATING NOTIFICATION PANEL
+   ========================================================= */
+
+function openNotifications() {
+    const panel = $("notification-banner");
+
+    if (!panel) {
+        console.warn("Notification panel #notification-banner was not found.");
+        return;
+    }
+
+    panel.hidden = false;
+    panel.style.display = "block";
+    panel.setAttribute("aria-hidden", "false");
+}
+
+function closeNotifications() {
+    const panel = $("notification-banner");
+
+    if (!panel) return;
+
+    panel.setAttribute("aria-hidden", "true");
+    panel.hidden = true;
+    panel.style.display = "none";
+}
+
+
+/* =========================================================
    PAGE NAVIGATION
    ========================================================= */
 
@@ -382,7 +443,7 @@ function updateTopbar(pageId) {
     if (!data) return;
 
     const title = $("topbarPageTitle");
-    const subtitle = $("topbarPageSubtitle");
+    const subtitle = $("topbarPageSubtitle") || document.querySelector(".topbar-page-info span");
 
     if (title) {
         title.textContent = data.title;
@@ -449,6 +510,7 @@ function navigateTo(pageId, button = null) {
     }
 
     updateTopbar(pageId);
+    if (pageId === "messages" && selectedFriend) setHeader(selectedFriend);
 
     if (pageId === "feed") {
         loadPosts();
@@ -932,6 +994,7 @@ async function loadFriends() {
             $("headerName").textContent =
                 "Select a conversation";
         }
+        updateTopbar("messages");
 
         if ($("headerAvatar")) {
             $("headerAvatar").textContent = "?";
@@ -1075,6 +1138,14 @@ function setHeader(friend) {
     if (name) {
         name.textContent =
             friend.username || "Unknown user";
+    }
+
+    // Keep the global page title and chat header in sync with the active conversation.
+    const pageTitle = $("topbarPageTitle");
+    const pageSubtitle = $("topbarPageSubtitle") || document.querySelector(".topbar-page-info span");
+    if ($("messages")?.classList.contains("active")) {
+        if (pageTitle) pageTitle.textContent = friend.username || "Messages";
+        if (pageSubtitle) pageSubtitle.textContent = "Messages · Polaris Social";
     }
 
     if (status) {
@@ -2195,6 +2266,7 @@ async function initialize() {
         initializePageNavigation();
         initializeMessagingLayout();
         setupEventListeners();
+        closeNotifications();
 
         const { data, error } =
             await supabaseClient.auth.getSession();
@@ -2261,6 +2333,8 @@ async function initialize() {
 window.navigateTo = navigateTo;
 window.updateTopbar = updateTopbar;
 window.logout = logout;
+window.openNotifications = openNotifications;
+window.closeNotifications = closeNotifications;
 
 window.sendMessage = sendMessage;
 window.sendPost = sendPost;
@@ -2285,4 +2359,5 @@ if (document.readyState === "loading") {
     );
 } else {
     initialize();
+    getTimeOfDay();
 }

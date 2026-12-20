@@ -1,0 +1,27 @@
+/* Charcoal and pastel identity across Polaris, with saved light-mode support. */
+:root{--background:#1b1b20;--sidebar:#24232a;--chat-background:#201f26;--header:#2a2931;--surface:#35323d;--incoming:#393640;--accent:#cdb8e9;--accent-hover:#e3d2f6;--text:#f4eff6;--muted:#b8afbf;--border:#48424e;--online:#78c6a0}
+html[data-theme="light"]{color-scheme:light;--background:#f7f5f8;--sidebar:#f0edf3;--chat-background:#f7f5f8;--header:#fff;--surface:#f0eaf5;--incoming:#eee7f3;--accent:#76608d;--accent-hover:#624b79;--text:#302a37;--muted:#756b7e;--border:#e1dce6;--online:#367957}
+body,#body,.app-page{background:var(--background)!important;color:var(--text)!important}
+#sidebar-win,.topbar{background:var(--sidebar)!important;border-color:var(--border)!important}
+.sidebar-button{color:var(--muted)!important;border-radius:10px!important}
+.sidebar-button.active{background:color-mix(in srgb,var(--accent) 23%,var(--sidebar))!important;color:var(--text)!important}
+.topbar-search,.topbar-profile:hover{background:var(--surface)!important;border-color:var(--border)!important}
+.topbar-page-info h2,.topbar-user-info span{color:var(--text)!important}
+.topbar-page-info span,.topbar-user-info small{color:var(--muted)!important}
+#home,#feed{--home-panel:var(--header);--home-surface:var(--surface);--home-border:var(--border);--home-text:var(--text);--home-muted:var(--muted);--home-accent:var(--accent);--feed-panel:var(--header);--feed-surface:var(--surface);--feed-border:var(--border);--feed-text:var(--text);--feed-muted:var(--muted);--feed-accent:var(--accent)}
+#home .feed-composer,#home .post,#feed .feed-creator,#feed .feed-post{background:var(--header)!important;border:1px solid var(--border)!important;border-radius:16px!important;box-shadow:0 8px 25px #0001!important}
+#home #postInput,#feed #feedPostContent{background:var(--background)!important;color:var(--text)!important;border-color:var(--border)!important;border-radius:11px!important}
+#home .message_button,#feed #feedPostButton{background:var(--accent)!important;color:var(--background)!important;border-radius:10px!important;font-weight:700!important}
+html[data-theme="light"] #home .message_button,html[data-theme="light"] #feed #feedPostButton{color:white!important}
+#home .post_content,#feed .feed-post-content,#home .post_user,#feed .feed-post-author-details strong{color:var(--text)!important}
+#home .post_date,#feed .feed-post-author-details small{color:var(--muted)!important}
+#feed #feedRefresh,#feed .feed-upload-button{background:var(--surface)!important;color:var(--text)!important;border-color:var(--border)!important}
+#messages #messages-app .conversation-sidebar,#messages #messages-app .chat-header,#messages #messages-app .composer{background:var(--header)!important;border-color:var(--border)!important}
+#messages #messages-app .chat-panel{background:var(--chat-background)!important}
+#messages #messages-app .message-row.sent .message-bubble{background:#675477!important;color:#fff!important}
+#messages #messages-app .message-row.received .message-bubble{background:var(--incoming)!important;color:var(--text)!important}
+html[data-theme="light"] #messages #messages-app .message-row.sent .message-bubble{background:#79618e!important}
+#messages #messages-app .search-input,#messages #messages-app .message-input{background:var(--surface)!important;color:var(--text)!important;border-color:var(--border)!important}
+.polaris-push-button{display:inline-flex;align-items:center;padding:8px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font:600 12px system-ui;cursor:pointer;white-space:nowrap}
+.polaris-push-button[hidden]{display:none!important}
+@media(max-width:600px){.polaris-push-button{font-size:11px;padding:7px}}

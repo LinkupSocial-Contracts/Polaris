@@ -13,9 +13,17 @@
     <link rel="stylesheet" href="./CssMap/Messages.css">
     <link rel="stylesheet" href="./CssMap/home.css">
     <link rel="stylesheet" href="./CssMap/feed.css">
+    <link rel="stylesheet" href="./CssMap/primary.css">
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="./CDN/Polaris_Favicon.png">
+    <link rel="stylesheet" href="./CssMap/image-viewer.css">
+    <link rel="stylesheet" href="./CssMap/pastel.css">
+    <link rel="stylesheet" href="./CssMap/chat-theme-fixes.css">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <meta name="theme-color" content="#24232a">
+    <link rel="apple-touch-icon" href="./CDN/icon-192.png">
+    <script defer src="./Scripts/theme.js"></script>
 </head>
 
 <body id="home-webkit">
@@ -117,10 +125,10 @@
                 </div>
 
                 <div class="topbar-page-info">
-                    <h2 id="topbarPageTitle">Welcome</h2>
+                    <h2 id="greeting"></h2>
 
-                    <span id="topbarPageSubtitle">
-                        Your Polaris Social dashboard
+                    <span>
+                        Thanks For Visiting Polaris Today!
                     </span>
                 </div>
 
@@ -147,14 +155,16 @@
                 </div>
 
 
+
                 <button
                     class="topbar-icon-button"
                     type="button"
                     aria-label="Notifications"
                     title="Notifications"
+                    onclick="openNotifications()"
                 >
                     <p class="FontIcon">&#xEA8F;</p>
-                    <span class="notification-indicator"></span>
+                    <span class="notification-indicator" style="display: none;"></span>
                 </button>
 
 
@@ -189,6 +199,16 @@
 
         </header>
 
+        <span id="notification-banner" class="container_float">
+            <div class="container_head">
+                <p>Notifications</p>
+                <button onclick="closeNotifications()">X</button>
+            </div>
+            <div class="container_empty">
+                <p>Nothing Going On!</p>
+                <small>Looks like you're all good.</small>
+            </div>
+        </span>
 
         <!-- =================================================
              HOME PAGE
@@ -623,5 +643,9 @@
     <!-- Separate image-capable feed -->
     <script src="./Scripts/Feed.js"></script>
 
+    <script src="./Scripts/primary.js"></script>
+
+<script src="./Scripts/push-notifications.js"></script>
+<script src="./Scripts/pwa.js"></script>
 </body>
 </html>

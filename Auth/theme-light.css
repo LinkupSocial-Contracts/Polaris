@@ -1,0 +1,11 @@
+html[data-theme="light"]{color-scheme:light}
+html[data-theme="light"] body{background:radial-gradient(ellipse at 10% 10%,#e2ece0 0,transparent 45%),#f3f6f0!important;color:#25342a!important}
+html[data-theme="light"] .card{background:#fff!important;border-color:#d7e1d5!important;box-shadow:0 22px 60px #25432c20!important}
+html[data-theme="light"] .brand,html[data-theme="light"] .page_header h1,html[data-theme="light"] label{color:#23382b!important}
+html[data-theme="light"] .brand_icon{background:#416c4c!important;color:#fff!important}
+html[data-theme="light"] .page_header p,html[data-theme="light"] .remember,html[data-theme="light"] .terms,html[data-theme="light"] .bottom_text{color:#687b6d!important}
+html[data-theme="light"] input:not([type=checkbox]){background:#f5f8f3!important;border-color:#d3dfd1!important;color:#26382b!important}
+html[data-theme="light"] .primary_button{background:#416c4c!important;color:#fff!important}
+html[data-theme="light"] .primary_button:hover{background:#315b3b!important}
+html[data-theme="light"] .password_toggle,html[data-theme="light"] .text_button,html[data-theme="light"] .form_options a,html[data-theme="light"] .terms a{color:#346a43!important}
+.auth-theme-row{display:flex;justify-content:flex-end;margin:-10px 0 15px}

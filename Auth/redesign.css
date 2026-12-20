@@ -1,0 +1,14 @@
+/* Matching sign-in treatment, no authentication logic changes. */
+:root{color-scheme:dark}
+body{background:radial-gradient(ellipse at 12% 20%,#2a4336 0,transparent 45%),radial-gradient(ellipse at 85% 85%,#263d36 0,transparent 43%),#101918!important;color:#edf2eb!important;font-family:'Segoe UI',system-ui,sans-serif!important}
+.card{background:#1b2925!important;border:1px solid #3b5145!important;border-radius:18px!important;box-shadow:0 24px 65px #0007!important}
+.brand{letter-spacing:-.04em!important;font-size:18px!important}
+.brand_icon{background:#a9cc80!important;color:#17231b!important;border-radius:12px!important}
+.page_header h1{letter-spacing:-.05em;font-size:30px;color:#f3f5ee}
+.page_header p,.remember,.terms,.bottom_text{color:#a5b6aa!important}
+input:not([type=checkbox]){background:#14211e!important;border:1px solid #3b5147!important;border-radius:10px!important;color:#f4f6f0!important}
+input:not([type=checkbox]):focus{border-color:#a9cc80!important;box-shadow:0 0 0 3px #a9cc8024!important}
+.primary_button{background:#a9cc80!important;color:#17231b!important;border-radius:10px!important;font-weight:750!important}
+.primary_button:hover{background:#c7e4a2!important}
+.password_toggle,.text_button,.form_options a,.terms a{color:#c0e39a!important}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #a9cc80;outline-offset:3px}

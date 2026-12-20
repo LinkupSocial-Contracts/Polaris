@@ -1,3 +1,4 @@
+
 @font-face {
     font-family: "Segoe MDL2 Assets";
     src: url("https://raw.githubusercontent.com/scottdorman/mdl2-icons/dec95482940610419ebc1712108550adc662c856/fonts/mdl2.ttf") format("truetype");
@@ -22,11 +23,13 @@
     display: flex;
     flex-direction: column;
     overflow-y: auto;
-    gap: 26px;
+
+    /* Main section spacing */
+    gap: 30px;
 
     width: 100%;
     min-width: 0;
-    padding: 24px;
+    padding: 26px;
     box-sizing: border-box;
 
     color: var(--feed-text);
@@ -43,7 +46,7 @@
     gap: 16px;
 
     width: 100%;
-    margin: 0;
+    margin: 0 0 2px;
 }
 
 #feed .feed-header h1,
@@ -55,9 +58,10 @@
 }
 
 #feed .feed-header p {
-    margin: 6px 0 0;
+    margin: 7px 0 0;
     color: var(--feed-muted);
     font-size: 13px;
+    line-height: 1.5;
 }
 
 #feed #feedRefresh {
@@ -90,11 +94,11 @@
 #feed .feed-creator {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 18px;
 
     width: 100%;
     margin: 0;
-    padding: 20px;
+    padding: 22px;
 
     background: var(--feed-panel);
     border: 1px solid var(--feed-border);
@@ -106,9 +110,10 @@
 #feed .feed-creator-header {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 13px;
 
     width: 100%;
+    margin-bottom: 2px;
 }
 
 #feed .feed-avatar {
@@ -118,8 +123,8 @@
 
     flex-shrink: 0;
 
-    width: 38px;
-    height: 38px;
+    width: 40px;
+    height: 40px;
 
     color: white;
     background: var(--feed-accent);
@@ -152,7 +157,7 @@
 
 #feed .feed-creator-header small {
     display: block;
-    margin-top: 4px;
+    margin-top: 5px;
     color: var(--feed-muted);
     font-size: 12px;
 }
@@ -203,16 +208,17 @@
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 14px;
 
     width: 100%;
+    margin-top: 2px;
 }
 
 #feed .feed-creator-tools {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 13px;
 }
 
 #feed .feed-upload-button {
@@ -304,6 +310,7 @@
     gap: 12px;
 
     width: 100%;
+    margin-top: 2px;
 }
 
 #feed .feed-image-preview {
@@ -361,7 +368,8 @@
     justify-content: space-between;
 
     width: 100%;
-    margin: 0;
+    margin: 4px 0 0;
+    padding-bottom: 2px;
 }
 
 #feed .feed-posts-header h2,
@@ -372,16 +380,22 @@
     font-weight: 700;
 }
 
-/* Important: spacing between individual posts */
+/* Individual post spacing */
 
-#feed #feedPostsContainer {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
+/* =========================================
+   RECENT POSTS SPACING FIX
+========================================= */
 
-    width: 100%;
-    min-width: 0;
-}
+    #feed #feedPostsContainer {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+
+        width: 100%;
+        min-width: 0;
+
+        margin-top: 0;
+    }
 
 /* =========================================
    POST CARDS
@@ -390,12 +404,12 @@
 #feed .feed-post {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 17px;
 
     width: 100%;
     min-width: 0;
     margin: 0;
-    padding: 20px;
+    padding: 22px;
 
     background: var(--feed-panel);
     border: 1px solid var(--feed-border);
@@ -416,15 +430,16 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 14px;
 
     width: 100%;
+    margin-bottom: 1px;
 }
 
 #feed .feed-post-author {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 13px;
 
     min-width: 0;
 }
@@ -432,7 +447,7 @@
 #feed .feed-post-author-details {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 5px;
 
     min-width: 0;
 }
@@ -454,6 +469,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
+
+    flex-shrink: 0;
 
     width: 34px;
     height: 34px;
@@ -479,22 +496,28 @@
     color: var(--feed-text);
 
     font-size: 14px;
-    line-height: 1.7;
+    line-height: 1.75;
 
     overflow-wrap: anywhere;
     white-space: pre-wrap;
+
+    margin: 0;
 }
 
-/* Post images */
+/* =========================================
+   POST IMAGES
+========================================= */
 
 #feed .feed-post-images {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+    gap: 10px;
 
     width: 100%;
-    overflow: hidden;
+    max-width: 700px;
+    margin: 2px 0;
 
+    overflow: hidden;
     border-radius: 10px;
 }
 
@@ -502,8 +525,8 @@
     display: block;
 
     width: 100%;
-    max-height: 420px;
-    min-height: 150px;
+    height: 220px;
+    max-height: 220px;
 
     object-fit: cover;
     border-radius: 8px;
@@ -511,22 +534,71 @@
     cursor: pointer;
 }
 
+/* Single image */
+
 #feed .feed-post-images img:only-child {
     grid-column: 1 / -1;
-    max-height: 550px;
+
+    width: 100%;
+    max-width: 550px;
+    height: 300px;
+    max-height: 300px;
 }
 
-/* Post footer */
+/* =========================================
+   POST ACTIONS
+========================================= */
 
-#feed .feed-post-footer {
+#feed .feed-post-actions {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    flex-wrap: wrap;
     gap: 12px;
 
-    padding-top: 12px;
+    width: 100%;
+    margin-top: 2px;
+    padding-top: 15px;
 
-    border-top: 1px solid var(--feed-border);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#feed .feed-post-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 8px 12px;
+
+    color: var(--feed-muted);
+    background: transparent;
+
+    border: none;
+    border-radius: 8px;
+
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+#feed .feed-post-actions button:hover {
+    color: var(--feed-text);
+    background: var(--feed-surface);
+}
+
+/* =========================================
+   COMMENTS
+========================================= */
+
+#feed .feed-post-comments {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+
+    width: 100%;
+    margin-top: 2px;
+    padding-top: 14px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 /* =========================================
@@ -563,8 +635,8 @@
 
 @media (max-width: 768px) {
     #feed {
-        gap: 20px;
-        padding: 16px;
+        gap: 24px;
+        padding: 18px;
     }
 
     #feed .feed-header {
@@ -577,22 +649,23 @@
     }
 
     #feed .feed-creator {
-        padding: 16px;
-        gap: 14px;
+        padding: 18px;
+        gap: 15px;
     }
 
     #feed .feed-post {
-        padding: 16px;
+        padding: 18px;
+        gap: 15px;
     }
 
     #feed #feedPostsContainer {
-        gap: 14px;
+        gap: 16px;
     }
 }
 
 @media (max-width: 480px) {
     #feed {
-        gap: 16px;
+        gap: 20px;
         padding: 12px;
     }
 
@@ -617,7 +690,30 @@
         width: 100%;
     }
 
+    #feed .feed-post {
+        padding: 15px;
+        gap: 13px;
+    }
+
+    #feed #feedPostsContainer {
+        gap: 13px;
+    }
+
     #feed .feed-post-images {
         grid-template-columns: 1fr;
+    }
+
+    #feed .feed-post-images img {
+        height: 190px;
+        max-height: 190px;
+    }
+
+    #feed .feed-post-images img:only-child {
+        height: 240px;
+        max-height: 240px;
+    }
+
+    #feed .feed-post-actions {
+        gap: 7px;
     }
 }

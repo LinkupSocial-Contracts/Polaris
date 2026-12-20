@@ -428,7 +428,7 @@ const PolarisFeed = (() => {
                 img.loading = "lazy";
 
                 img.addEventListener("click", () => {
-                    window.open(imageData, "_blank", "noopener");
+                    openImageViewer(imageData);
                 });
 
                 imageContainer.appendChild(img);
@@ -445,6 +445,67 @@ const PolarisFeed = (() => {
         card.appendChild(footer);
 
         return card;
+    }
+
+    // =====================================
+    // IMAGE LIGHTBOX
+    // =====================================
+    let imageViewer = null;
+    let previousFocus = null;
+    function openImageViewer(imageData) {
+        if (typeof imageData !== "string" || !imageData.startsWith("data:image/")) return;
+        closeImageViewer();
+        previousFocus = document.activeElement;
+        const overlay = document.createElement("div");
+        overlay.className = "polaris-image-viewer";
+        overlay.setAttribute("role", "dialog");
+        overlay.setAttribute("aria-modal", "true");
+        overlay.setAttribute("aria-label", "Post image preview");
+        overlay.tabIndex = -1;
+        const panel = document.createElement("div");
+        panel.className = "polaris-image-viewer-panel";
+        const toolbar = document.createElement("div");
+        toolbar.className = "polaris-image-viewer-toolbar";
+        const download = document.createElement("a");
+        download.className = "polaris-image-viewer-download";
+        download.textContent = "Download image";
+        download.href = imageData;
+        const mime = imageData.slice(5, imageData.indexOf(";"));
+        const ext = {"image/png":"png", "image/jpeg":"jpg", "image/webp":"webp", "image/gif":"gif"}[mime] || "png";
+        download.download = `polaris-image.${ext}`;
+        const close = document.createElement("button");
+        close.type = "button";
+        close.className = "polaris-image-viewer-close";
+        close.textContent = "Close ✕";
+        close.addEventListener("click", closeImageViewer);
+        toolbar.append(download, close);
+        const image = document.createElement("img");
+        image.src = imageData;
+        image.alt = "Expanded post image";
+        panel.append(toolbar, image);
+        overlay.appendChild(panel);
+        overlay.addEventListener("click", event => {
+            if (event.target === overlay) closeImageViewer();
+        });
+        overlay.addEventListener("keydown", event => {
+            if (event.key === "Escape") { event.preventDefault(); closeImageViewer(); }
+            if (event.key === "Tab") {
+                const controls = [download, close];
+                const index = controls.indexOf(document.activeElement);
+                if (event.shiftKey && index <= 0) { event.preventDefault(); close.focus(); }
+                else if (!event.shiftKey && index === controls.length - 1) { event.preventDefault(); download.focus(); }
+            }
+        });
+        document.body.appendChild(overlay);
+        imageViewer = overlay;
+        close.focus();
+    }
+    function closeImageViewer() {
+        if (!imageViewer) return;
+        imageViewer.remove();
+        imageViewer = null;
+        if (previousFocus && previousFocus.isConnected) previousFocus.focus();
+        previousFocus = null;
     }
 
     // =====================================

@@ -1,0 +1,13 @@
+/* Feed image lightbox, compatible with both charcoal and light Polaris themes. */
+#feed .feed-post-images img{cursor:zoom-in}
+.polaris-image-viewer{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:clamp(12px,3vw,32px);background:rgba(9,9,13,.88);backdrop-filter:blur(8px)}
+.polaris-image-viewer-panel{width:min(100%,1100px);max-height:100%;min-height:0;display:flex;flex-direction:column;gap:12px}
+.polaris-image-viewer-toolbar{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap}
+.polaris-image-viewer-download,.polaris-image-viewer-close{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 16px;border-radius:10px;font:600 13px 'Segoe UI',system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.polaris-image-viewer-download{background:#cdb8e9;color:#28222f;border:1px solid #cdb8e9}
+.polaris-image-viewer-close{background:#34313c;color:#f7f2fa;border:1px solid #61596b}
+.polaris-image-viewer-download:hover{background:#e2d2f5}
+.polaris-image-viewer-close:hover{background:#4b4355}
+.polaris-image-viewer :is(a,button):focus-visible{outline:3px solid white;outline-offset:3px}
+.polaris-image-viewer-panel>img{display:block;max-width:100%;max-height:calc(100dvh - 125px);width:auto;height:auto;object-fit:contain;align-self:center;border-radius:10px;box-shadow:0 15px 55px #0008}
+@media(max-width:480px){.polaris-image-viewer-toolbar{justify-content:space-between}.polaris-image-viewer-download,.polaris-image-viewer-close{padding:10px 12px}.polaris-image-viewer-panel>img{max-height:calc(100dvh - 110px)}}
